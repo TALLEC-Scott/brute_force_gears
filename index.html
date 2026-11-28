@@ -139,8 +139,9 @@
             <ul>
               <li>Built from one very detailed prompt</li>
               <li>The agent tested its own GUI and iterated on it, with an impressive result</li>
+              <li>Gears grow left to right, but each one snaps to its digit's angle, so they don't really mesh</li>
             </ul>
-            <p class="muted-note">Only the recording is kept. The source isn't in this repository.</p>
+            <div class="actions"><a class="btn" href="v2/">Open live</a></div>
           </div>
         </article>
 
@@ -188,19 +189,19 @@
             </tr>
             <tr>
               <th scope="row">Rendering</th>
-              <td>2D SVG</td><td>2D</td><td>2D SVG</td><td class="v4">3D WebGL (three.js), orbit camera, shadows</td>
+              <td>2D SVG</td><td>2D SVG</td><td>2D SVG</td><td class="v4">3D WebGL (three.js), orbit camera, shadows</td>
             </tr>
             <tr>
               <th scope="row">Tooth shape</th>
-              <td><span class="bad">Triangles</span></td><td>–</td><td><span class="meh">Trapezoids</span> on a shared module</td><td class="v4"><span class="good">Involute, 20° pressure angle</span>, shared module</td>
+              <td><span class="bad">Triangles</span></td><td><span class="bad">Triangles</span>, 12 per gear, radius grows per position</td><td><span class="meh">Trapezoids</span> on a shared module</td><td class="v4"><span class="good">Involute, 20° pressure angle</span>, shared module</td>
             </tr>
             <tr>
               <th scope="row">Do the gears mesh?</th>
-              <td><span class="bad">No</span>: each gear snaps to its digit</td><td>–</td><td><span class="good">Yes</span>, as a continuous gear train</td><td class="v4"><span class="good">Yes</span>, checked by a test that looks for overlapping teeth</td>
+              <td><span class="bad">No</span>: each gear snaps to its digit</td><td><span class="bad">No</span>: overlapping outlines, each gear snaps to its digit</td><td><span class="good">Yes</span>, as a continuous gear train</td><td class="v4"><span class="good">Yes</span>, checked by a test that looks for overlapping teeth</td>
             </tr>
             <tr>
               <th scope="row">Rotation vs. counter</th>
-              <td>Angle = digit</td><td>–</td><td><span class="meh">Decoupled</span>: the speed ratio is 1/(i+1), not 1/base</td><td class="v4"><span class="good">Identical</span>: carry pinions advance the next drum once per turn</td>
+              <td>Angle = digit</td><td>Angle = digit, alternating direction</td><td><span class="meh">Decoupled</span>: the speed ratio is 1/(i+1), not 1/base</td><td class="v4"><span class="good">Identical</span>: carry pinions advance the next drum once per turn</td>
             </tr>
             <tr>
               <th scope="row">High speeds</th>
@@ -208,11 +209,11 @@
             </tr>
             <tr>
               <th scope="row">Teaching extras</th>
-              <td>ETA</td><td>–</td><td>Average-case ETA</td><td class="v4">Real-world attacker speeds, step-by-step crank, X-ray and exploded views</td>
+              <td>ETA</td><td>ETA, progress bar, BigInt counter for large keyspaces</td><td>Average-case ETA</td><td class="v4">Real-world attacker speeds, step-by-step crank, X-ray and exploded views</td>
             </tr>
             <tr>
               <th scope="row">Tests</th>
-              <td>None</td><td>–</td><td>24 assertions on the ratio formulas</td><td class="v4">10 test cases: enumeration, carry continuity, involute geometry, tooth interference</td>
+              <td>None</td><td>None</td><td>24 assertions on the ratio formulas</td><td class="v4">10 test cases: enumeration, carry continuity, involute geometry, tooth interference</td>
             </tr>
           </tbody>
         </table>

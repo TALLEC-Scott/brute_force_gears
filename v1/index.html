@@ -1,101 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Password Brute‑Force Visualizer</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="header">
-      <h1>Password Brute‑Force Visualizer</h1>
-      <p class="subtitle">
-        Visualise how computers systematically guess passwords using brute force
-      </p>
-    </header>
-    <main class="main">
-      <section class="controls glass">
-        <div class="control-group">
-          <label for="passwordInput">Target Password</label>
-          <input
-            id="passwordInput"
-            type="text"
-            value="ABC"
-            maxlength="10"
-            autocomplete="off"
-          />
-        </div>
-        <div class="control-group">
-          <label for="charsetSelect">Character Set</label>
-          <select id="charsetSelect">
-            <option value="demo">A–C (Demo)</option>
-            <option value="alpha">A–Z</option>
-            <option value="numeric">0–9</option>
-            <option value="alphanumeric">A–Z + 0–9</option>
-          </select>
-        </div>
-        <div class="control-group">
-          <label for="speedRange">Animation Speed</label>
-          <input
-            id="speedRange"
-            type="range"
-            min="1"
-            max="10"
-            value="5"
-          />
-          <span id="speedValue" class="speed-value">5×</span>
-        </div>
-        <div class="buttons">
-          <button id="startButton" class="btn primary">Start</button>
-          <button id="pauseButton" class="btn secondary" disabled>
-            Pause
-          </button>
-          <button id="resetButton" class="btn danger">Reset</button>
-        </div>
-      </section>
-      <section class="visualization">
-        <svg id="gearSvg" class="gear-svg" xmlns="http://www.w3.org/2000/svg">
-          <!-- gears will be injected here -->
-        </svg>
-      </section>
-      <section class="dashboard glass">
-        <div class="dashboard-row">
-          <div class="dash-label">Target:</div>
-          <div id="targetDisplay" class="dash-value">ABC</div>
-        </div>
-        <div class="dashboard-row">
-          <div class="dash-label">Current Attempt:</div>
-          <div id="currentAttempt" class="dash-value">–</div>
-        </div>
-        <div class="dashboard-row">
-          <div class="dash-label">Attempts Made:</div>
-          <div id="totalAttempts" class="dash-value">0</div>
-        </div>
-        <div class="dashboard-row">
-          <div class="dash-label">Status:</div>
-          <div id="status" class="dash-value">Idle</div>
-        </div>
-        <div class="dashboard-row">
-          <div class="dash-label">Progress:</div>
-          <div class="progress-container">
-            <div class="progress-bar" id="progressBar">
-              <div id="progressFill" class="progress-fill"></div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brute Force Gear Visualization</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Brute Force Attack Visualization</h1>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="target">Target Password:</label>
+                <input type="text" id="target" value="ABC" maxlength="10">
             </div>
-            <span id="progressPercent" class="progress-percent">0%</span>
-          </div>
+            <div class="control-group">
+                <label for="charset">Character Set:</label>
+                <select id="charset">
+                    <option value="ABC">A-C (Demo)</option>
+                    <option value="ABCDEFGHIJKLMNOPQRSTUVWXYZ">A-Z</option>
+                    <option value="0123456789">0-9</option>
+                    <option value="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789">A-Z, 0-9</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="speed">Speed:</label>
+                <input type="range" id="speed" min="1" max="10" value="5">
+            </div>
+            <div class="control-buttons">
+                <button id="start">Start Attack</button>
+                <button id="stop">Stop</button>
+                <button id="reset">Reset</button>
+            </div>
         </div>
-        <div class="dashboard-row">
-          <div class="dash-label">ETA:</div>
-          <div id="eta" class="dash-value">∞</div>
+
+        <div class="visualization">
+            <div class="gear-container">
+                <svg id="gears" width="800" height="400">
+                    <!-- Gears will be generated here -->
+                </svg>
+            </div>
+            
+            <div class="info-panel">
+                <div class="status">
+                    <h3>Attack Status</h3>
+                    <p>Current Attempt: <span id="current-attempt">---</span></p>
+                    <p>Total Attempts: <span id="total-attempts">0</span></p>
+                    <p>Target: <span id="target-display">ABC</span></p>
+                    <p>Status: <span id="status">Ready</span></p>
+                </div>
+                
+                <div class="progress">
+                    <h3>Progress</h3>
+                    <div class="progress-bar">
+                        <div id="progress-fill"></div>
+                    </div>
+                    <p>Estimated Time: <span id="estimated-time">---</span></p>
+                </div>
+            </div>
         </div>
-      </section>
-    </main>
-    <footer class="footer">
-      <p>
-        This tool is for educational purposes only. It demonstrates how brute force
-        attacks grow exponentially with password length and character set size.
-      </p>
-    </footer>
+    </div>
+
     <script src="script.js"></script>
-  </body>
+</body>
 </html>

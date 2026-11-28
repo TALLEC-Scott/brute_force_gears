@@ -1,225 +1,210 @@
-/*
- * Global Styles
- *
- * A light, modern interface using gradients and glassmorphism effects.
- * Layout uses CSS Grid/Flexbox for responsiveness across devices.
- */
-
-:root {
-  --bg-gradient: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
-  --glass-bg: rgba(255, 255, 255, 0.35);
-  --glass-border: rgba(255, 255, 255, 0.6);
-  --primary-color: #2a6f97;
-  --secondary-color: #477b9e;
-  --danger-color: #c14953;
-  --text-color: #0a2342;
-  --shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
-}
-
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: sans-serif;
-  color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  background: var(--bg-gradient);
-  display: flex;
-  flex-direction: column;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    min-height: 100vh;
 }
 
-.header {
-  padding: 1.5rem;
-  text-align: center;
-  color: var(--primary-color);
-  backdrop-filter: blur(8px);
-}
-.header h1 {
-  font-size: 2rem;
-  margin-bottom: 0.25rem;
-}
-.header .subtitle {
-  font-size: 0.9rem;
-  color: var(--secondary-color);
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
 }
 
-main {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  padding: 1rem;
-}
-@media (min-width: 800px) {
-  main {
-    grid-template-columns: 280px 1fr;
-    grid-template-rows: auto 1fr auto;
-  }
-}
-
-/* Glass effect for panels */
-.glass {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  padding: 1rem;
-  backdrop-filter: blur(12px);
-  box-shadow: var(--shadow);
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
 }
 
 .controls {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
 }
 
 .control-group {
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
 }
+
 .control-group label {
-  margin-bottom: 0.25rem;
-  font-weight: 600;
-}
-.control-group input[type="text"],
-.control-group select,
-.control-group input[type="range"] {
-  padding: 0.5rem;
-  border-radius: 6px;
-  border: 1px solid #cdd4e4;
-  background: rgba(255, 255, 255, 0.8);
-  outline: none;
-  transition: border-color 0.2s;
-}
-.control-group input[type="text"]:focus,
-.control-group select:focus,
-.control-group input[type="range"]:focus {
-  border-color: var(--primary-color);
+    font-weight: bold;
+    font-size: 0.9em;
 }
 
-.speed-value {
-  font-size: 0.8rem;
-  margin-left: 0.5rem;
-  color: var(--secondary-color);
+.control-group input, .control-group select {
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    background: rgba(255,255,255,0.9);
+    color: #333;
 }
 
-.buttons {
-  display: flex;
-  gap: 0.5rem;
-  justify-content: space-between;
+.control-buttons {
+    display: flex;
+    gap: 10px;
 }
 
-.btn {
-  flex: 1;
-  padding: 0.5rem 0.75rem;
-  border: none;
-  border-radius: 6px;
-  color: #fff;
-  cursor: pointer;
-  transition: background 0.2s;
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
 }
 
-.btn.primary {
-  background: var(--primary-color);
-}
-.btn.secondary {
-  background: var(--secondary-color);
-}
-.btn.danger {
-  background: var(--danger-color);
-}
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+#start {
+    background: #28a745;
+    color: white;
 }
 
-/* Slightly darken button backgrounds on hover using brightness filter */
-.btn.primary:hover:not(:disabled),
-.btn.secondary:hover:not(:disabled),
-.btn.danger:hover:not(:disabled) {
-  filter: brightness(0.95);
+#start:hover {
+    background: #218838;
 }
 
-/* Gear visualization area */
+#stop {
+    background: #dc3545;
+    color: white;
+}
+
+#stop:hover {
+    background: #c82333;
+}
+
+#reset {
+    background: #6c757d;
+    color: white;
+}
+
+#reset:hover {
+    background: #5a6268;
+}
+
 .visualization {
-  position: relative;
-  width: 100%;
-  height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 10px;
 }
 
-.gear-svg {
-  width: 100%;
-  height: 100%;
+.gear-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+    padding: 20px;
 }
 
-/* Dashboard styles */
-.dashboard {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  font-size: 0.9rem;
+#gears {
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    border-radius: 10px;
 }
 
-.dashboard-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.dash-label {
-  font-weight: 600;
-}
-.dash-value {
-  font-family: monospace;
-  overflow-wrap: anywhere;
+.gear {
+    transition: transform 0.1s linear;
 }
 
-.progress-container {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+.info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
+
+.status, .progress {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.status h3, .progress h3 {
+    margin-bottom: 10px;
+    color: #ffd700;
+}
+
+.status p {
+    margin: 5px 0;
+    font-size: 0.9em;
+}
+
 .progress-bar {
-  flex: 1;
-  height: 10px;
-  border-radius: 5px;
-  background: #dfe8f3;
-  overflow: hidden;
-}
-.progress-fill {
-  height: 100%;
-  width: 0;
-  background: var(--primary-color);
-  transition: width 0.2s;
-}
-.progress-percent {
-  width: 40px;
-  text-align: right;
-  font-family: monospace;
+    width: 100%;
+    height: 20px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0;
 }
 
-.footer {
-  padding: 1rem;
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--secondary-color);
+#progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #28a745, #20c997);
+    width: 0%;
+    transition: width 0.3s ease;
 }
 
-/* Utility class for darkening colors; using CSS variables via filter is unreliable,
-   so we define lighten/darken via relative alpha on hover using separate classes. */
-.btn.primary:hover:not(:disabled) {
-  filter: brightness(0.95);
+#current-attempt {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: #ffd700;
+    letter-spacing: 2px;
 }
-.btn.secondary:hover:not(:disabled) {
-  filter: brightness(0.95);
+
+#status {
+    font-weight: bold;
+    color: #28a745;
 }
-.btn.danger:hover:not(:disabled) {
-  filter: brightness(0.95);
+
+.gear-tooth {
+    fill: #4a5568;
+    stroke: #2d3748;
+    stroke-width: 1;
+}
+
+.gear-center {
+    fill: #2d3748;
+    stroke: #1a202c;
+    stroke-width: 2;
+}
+
+.rotating {
+    animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+    .visualization {
+        grid-template-columns: 1fr;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .control-buttons {
+        justify-content: center;
+    }
 }
