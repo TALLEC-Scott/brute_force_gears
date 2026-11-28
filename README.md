@@ -7,7 +7,7 @@ The same task, a password brute-force attack shown as a train of gears, built by
 | Folder | Version | Run locally |
 | --- | --- | --- |
 | [`v1/`](v1/) | July 2025, Claude | open `v1/index.html` |
-| — | v2, ChatGPT GUI agent | recording only |
+| [`v2/`](v2/) | mid 2025, ChatGPT GUI agent | open `v2/index.html` |
 | [`v3/`](v3/) | March 2026, Claude Code (Sonnet/Opus 4.6) | open `v3/index.html` |
 | [`v4/`](v4/) | November 2026, Claude Code (Opus 5.5) | serve the repo, e.g. `python3 -m http.server`, then open `/v4/` (ES modules need a server) |
 

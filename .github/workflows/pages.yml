@@ -40,7 +40,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp -r index.html .nojekyll assets v1 v3 v4 _site/
+          cp -r index.html .nojekyll assets v1 v2 v3 v4 _site/
           rm -f _site/v3/gear_speed.test.js _site/v4/*.test.js _site/v4/package.json
       - uses: actions/upload-pages-artifact@v3
         with:
