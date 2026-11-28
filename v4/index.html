@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brute-Force Gears v4</title>
+    <meta name="description" content="A password brute-force attack shown as a working mechanical counter: drums, carry gears and transfer pinions, in 3D." />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="back" href="../">← All versions</a>
+      <div>
+        <h1>Brute-Force Gears <span class="tag">v4</span></h1>
+        <p class="subtitle">A brute-force attack running on a real mechanical counter: drums, carry teeth and transfer pinions.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel controls" aria-label="Controls">
+        <label class="field">
+          <span>Target password</span>
+          <input id="passwordInput" type="text" value="ABC" maxlength="10" autocomplete="off" spellcheck="false" />
+          <small id="charsetWarning" class="warning" hidden></small>
+        </label>
+        <label class="field">
+          <span>Character set</span>
+          <select id="charsetSelect">
+            <option value="demo">A–C (demo)</option>
+            <option value="numeric">0–9</option>
+            <option value="alpha">A–Z</option>
+            <option value="alphanumeric">A–Z + 0–9</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Guess rate <output id="speedValue">4 /s</output></span>
+          <input id="speedRange" type="range" min="0" max="90" value="6" step="1" />
+          <small class="hint">From 1 to 10⁹ guesses per second. The slider is logarithmic.</small>
+        </label>
+        <div class="buttons">
+          <button id="startButton" class="btn primary">Start</button>
+          <button id="stepButton" class="btn" title="Turn the crank by one attempt (→ key)">Step</button>
+          <button id="resetButton" class="btn ghost">Reset</button>
+        </div>
+        <fieldset class="toggles">
+          <legend>View</legend>
+          <label><input id="xrayToggle" type="checkbox" /> X-ray drums</label>
+          <label><input id="explodeToggle" type="checkbox" /> Exploded view</label>
+          <label><input id="spinToggle" type="checkbox" /> Auto-rotate</label>
+        </fieldset>
+        <p class="keys"><kbd>Space</kbd> start or pause · <kbd>→</kbd> step · drag to orbit · scroll to zoom</p>
+      </aside>
+
+      <section id="stage" class="stage" aria-label="3D model of the counter">
+        <canvas id="scene"></canvas>
+        <div id="toast" class="toast" role="status" hidden></div>
+      </section>
+
+      <section class="panel dashboard" aria-label="Attack status">
+        <dl>
+          <div><dt>Status</dt><dd id="status" data-state="idle">Idle</dd></div>
+          <div><dt>Target</dt><dd id="targetDisplay" class="mono">ABC</dd></div>
+          <div><dt>Current guess</dt><dd id="currentAttempt" class="mono">–</dd></div>
+          <div><dt>Guesses made</dt><dd id="totalAttempts" class="mono">0</dd></div>
+          <div><dt>Search space</dt><dd id="searchSpace" class="mono">–</dd></div>
+          <div><dt>Rate</dt><dd id="rateDisplay" class="mono">–</dd></div>
+          <div><dt>Average time to crack</dt><dd id="avgTime">–</dd></div>
+          <div><dt>Worst case</dt><dd id="worstTime">–</dd></div>
+        </dl>
+        <div class="progress" aria-label="Share of the search space tried">
+          <div class="bar"><div id="progressFill" class="fill"></div></div>
+          <span id="progressPercent" class="mono">0%</span>
+        </div>
+      </section>
+
+      <section class="panel explain">
+        <h2>How the machine counts</h2>
+        <p>
+          Each character position is a drum with the whole character set printed around its rim. On its left face is a
+          brass gear, and on its right face is a red <em>carry</em> disc. The carry disc is smooth except for a few teeth at the
+          point where the drum rolls from its last character back to its first.
+        </p>
+        <p>
+          A steel transfer pinion sits between each pair of drums. It always meshes with the next drum's brass gear, but
+          the previous drum's carry teeth only reach it once per turn. So every full turn of a drum moves the next drum
+          by exactly one character. This is the carry mechanism of an odometer or a Veeder-Root counter. The crank on the
+          left supplies one attempt per step.
+        </p>
+        <p id="mechanismNote" class="note"></p>
+        <p class="note">
+          Unlike v3, the rotation isn't chosen to look good. Every angle comes straight from the attempt counter, so the
+          characters in the window are always the guess being tested. When a drum spins too fast to follow, it blurs
+          instead of strobing.
+        </p>
+        <h2>The same search in the real world</h2>
+        <table class="real">
+          <thead><tr><th>Attacker</th><th>Speed</th><th>Worst case</th></tr></thead>
+          <tbody id="realWorld"></tbody>
+        </table>
+        <p class="note">The speeds are rough orders of magnitude. Slow, salted password hashes like bcrypt are what make offline attacks impractical.</p>
+      </section>
+    </main>
+
+    <footer class="foot">For education only: this shows how brute-force cost grows exponentially with password length and character set size.</footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

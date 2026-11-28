@@ -3,100 +3,243 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Password Brute‑Force Visualizer</title>
-    <link rel="stylesheet" href="styles.css" />
+    <title>Brute-Force Gears</title>
+    <meta name="description" content="The same task, a password brute-force visualised as gears, built by four generations of AI coding agents." />
+    <style>
+      :root {
+        --bg: #f3f4f7;
+        --card: #ffffff;
+        --border: rgba(20, 30, 45, 0.1);
+        --text: #16202c;
+        --muted: #5b6878;
+        --accent: #b8902a;
+        --accent-soft: rgba(201, 162, 58, 0.16);
+        --good: #1f9d62;
+        --meh: #b7791f;
+        --bad: #c0463a;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          --bg: #0f1216;
+          --card: #181d23;
+          --border: rgba(255, 255, 255, 0.08);
+          --text: #e6eaef;
+          --muted: #9aa6b4;
+          --accent: #d9b54e;
+          --accent-soft: rgba(217, 181, 78, 0.14);
+          --good: #3cc485;
+          --meh: #e0a43a;
+          --bad: #e46a5c;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme='dark'] {
+        --bg: #0f1216; --card: #181d23; --border: rgba(255, 255, 255, 0.08); --text: #e6eaef; --muted: #9aa6b4;
+        --accent: #d9b54e; --accent-soft: rgba(217, 181, 78, 0.14); --good: #3cc485; --meh: #e0a43a; --bad: #e46a5c;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+      header { padding: 3rem 0 1.5rem; }
+      .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.78rem; margin: 0; }
+      h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.1; margin: 0.4rem 0 0.8rem; letter-spacing: -0.02em; }
+      .lede { color: var(--muted); max-width: 46rem; font-size: 1.08rem; margin: 0; }
+
+      .grid { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); margin: 1.5rem 0 2.5rem; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .card.latest { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+      .media { aspect-ratio: 4 / 3; background: #0d1014; display: grid; place-items: center; overflow: hidden; }
+      .media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .body { padding: 1rem 1.1rem 1.15rem; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
+      .head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+      .ver { font-size: 1.35rem; font-weight: 800; margin: 0; }
+      .date { color: var(--muted); font-size: 0.85rem; }
+      .who { font-weight: 600; margin: 0; }
+      .card ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.92rem; }
+      .card li { margin: 0.15rem 0; }
+      .actions { margin-top: auto; padding-top: 0.4rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+      .btn {
+        display: inline-block;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 0.45rem 0.8rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+      .btn.primary { background: var(--accent); border-color: transparent; color: #1a1405; }
+      .btn:hover { filter: brightness(1.06); }
+      .muted-note { color: var(--muted); font-size: 0.85rem; margin: 0; }
+
+      h2 { font-size: 1.4rem; margin: 0 0 0.9rem; letter-spacing: -0.01em; }
+      .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
+      table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 0.92rem; }
+      th, td { text-align: left; vertical-align: top; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--border); }
+      thead th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+      tbody th { font-weight: 600; white-space: nowrap; }
+      tr:last-child td, tr:last-child th { border-bottom: 0; }
+      td.v4 { background: var(--accent-soft); }
+      .good { color: var(--good); font-weight: 600; }
+      .meh { color: var(--meh); font-weight: 600; }
+      .bad { color: var(--bad); font-weight: 600; }
+
+      section.prose { margin: 2.5rem 0; max-width: 50rem; }
+      section.prose p { margin: 0 0 0.85rem; }
+      code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; background: var(--accent-soft); padding: 0.05rem 0.3rem; border-radius: 4px; }
+      footer { color: var(--muted); font-size: 0.85rem; padding: 1.5rem 0 3rem; border-top: 1px solid var(--border); }
+      footer a { color: inherit; }
+    </style>
   </head>
   <body>
-    <header class="header">
-      <h1>Password Brute‑Force Visualizer</h1>
-      <p class="subtitle">
-        Visualise how computers systematically guess passwords using brute force
-      </p>
-    </header>
-    <main class="main">
-      <section class="controls glass">
-        <div class="control-group">
-          <label for="passwordInput">Target Password</label>
-          <input
-            id="passwordInput"
-            type="text"
-            value="ABC"
-            maxlength="10"
-            autocomplete="off"
-          />
-          <div id="charsetWarning" class="charset-warning"></div>
-        </div>
-        <div class="control-group">
-          <label for="charsetSelect">Character Set</label>
-          <select id="charsetSelect">
-            <option value="demo">A–C (Demo)</option>
-            <option value="alpha">A–Z</option>
-            <option value="numeric">0–9</option>
-            <option value="alphanumeric">A–Z + 0–9</option>
-          </select>
-        </div>
-        <div class="control-group">
-          <label for="speedRange">Animation Speed</label>
-          <input
-            id="speedRange"
-            type="range"
-            min="1"
-            max="10"
-            value="2"
-          />
-          <span id="speedValue" class="speed-value">5×</span>
-        </div>
-        <div class="buttons">
-          <button id="startButton" class="btn primary">Start</button>
-          <button id="pauseButton" class="btn secondary" disabled>
-            Pause
-          </button>
-          <button id="resetButton" class="btn danger">Reset</button>
-        </div>
-      </section>
-      <section class="visualization">
-        <svg id="gearSvg" class="gear-svg" xmlns="http://www.w3.org/2000/svg">
-          <!-- gears will be injected here -->
-        </svg>
-      </section>
-      <section class="dashboard glass">
-        <div class="dashboard-row">
-          <div class="dash-label">Target:</div>
-          <div id="targetDisplay" class="dash-value">ABC</div>
-        </div>
-        <div class="dashboard-row">
-          <div class="dash-label">Current Attempt:</div>
-          <div id="currentAttempt" class="dash-value">–</div>
-        </div>
-        <div class="dashboard-row">
-          <div class="dash-label">Attempts Made:</div>
-          <div id="totalAttempts" class="dash-value">0</div>
-        </div>
-        <div class="dashboard-row">
-          <div class="dash-label">Status:</div>
-          <div id="status" class="dash-value">Idle</div>
-        </div>
-        <div class="dashboard-row">
-          <div class="dash-label">Progress:</div>
-          <div class="progress-container">
-            <div class="progress-bar" id="progressBar">
-              <div id="progressFill" class="progress-fill"></div>
-            </div>
-            <span id="progressPercent" class="progress-percent">0%</span>
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">One prompt, four AI generations</p>
+        <h1>Brute-Force Gears</h1>
+        <p class="lede">
+          Each version tackles the same task: show a password brute-force attack as a train of gears, one gear per character,
+          ticking through every combination. Each one was written by the best AI coding agent available at the time.
+        </p>
+      </header>
+
+      <div class="grid">
+        <article class="card">
+          <div class="media"><img src="assets/demo_v1.gif" alt="v1: flat gears with triangular teeth turning under the password characters" loading="lazy" /></div>
+          <div class="body">
+            <div class="head"><h3 class="ver">v1</h3><span class="date">July 2025</span></div>
+            <p class="who">Claude, first attempt</p>
+            <ul>
+              <li>Triangular "teeth", the same 12 on every gear</li>
+              <li>Each gear jumps to its digit's angle, so the gears never actually mesh</li>
+              <li>No tests</li>
+            </ul>
+            <div class="actions"><a class="btn" href="v1/">Open live</a></div>
           </div>
-        </div>
-        <div class="dashboard-row">
-          <div class="dash-label">ETA:</div>
-          <div id="eta" class="dash-value">∞</div>
-        </div>
+        </article>
+
+        <article class="card">
+          <div class="media"><img src="https://github.com/user-attachments/assets/03c60030-da7b-4505-bc4d-5d12adbba17f" alt="v2: the ChatGPT agent's gear visualiser" loading="lazy" /></div>
+          <div class="body">
+            <div class="head"><h3 class="ver">v2</h3><span class="date">Mid 2025</span></div>
+            <p class="who">ChatGPT agent (GUI), zero-shot</p>
+            <ul>
+              <li>Built from one very detailed prompt</li>
+              <li>The agent tested its own GUI and iterated on it, with an impressive result</li>
+            </ul>
+            <p class="muted-note">Only the recording is kept. The source isn't in this repository.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media"><img src="assets/demo_v3.gif" alt="v3: meshing SVG gears that grow in size from left to right" loading="lazy" /></div>
+          <div class="body">
+            <div class="head"><h3 class="ver">v3</h3><span class="date">March 2026</span></div>
+            <p class="who">Claude Code · Sonnet/Opus 4.6</p>
+            <ul>
+              <li>Shared module, so the teeth really interlock</li>
+              <li>Tooth counts <code>N<sub>i</sub> = N<sub>0</sub>(i+1)</code> set the speed ratios</li>
+              <li>The visual spin is separate from the counter. The labels carry the real state.</li>
+              <li>24 unit-test assertions on the ratios</li>
+            </ul>
+            <div class="actions"><a class="btn" href="v3/">Open live</a></div>
+          </div>
+        </article>
+
+        <article class="card latest">
+          <div class="media"><img src="assets/demo_v4.gif" alt="v4: a 3D mechanical counter with drums, brass gears and transfer pinions counting up to 123" loading="lazy" /></div>
+          <div class="body">
+            <div class="head"><h3 class="ver">v4</h3><span class="date">November 2026</span></div>
+            <p class="who">Claude Code · Opus 5.5</p>
+            <ul>
+              <li>A working 3D model of an odometer-style counter</li>
+              <li>Involute teeth, and carries made by real transfer pinions</li>
+              <li>Every angle is computed from the attempt counter, so the window always shows the current guess</li>
+              <li>Tests check geometrically that no tooth ever passes through another</li>
+            </ul>
+            <div class="actions"><a class="btn primary" href="v4/">Open live</a></div>
+          </div>
+        </article>
+      </div>
+
+      <h2>Side by side</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">v1</th><th scope="col">v2</th><th scope="col">v3</th><th scope="col">v4</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Agent</th>
+              <td>Claude (chat)</td><td>ChatGPT agent</td><td>Claude Code, Sonnet/Opus 4.6</td><td class="v4">Claude Code, Opus 5.5</td>
+            </tr>
+            <tr>
+              <th scope="row">Rendering</th>
+              <td>2D SVG</td><td>2D</td><td>2D SVG</td><td class="v4">3D WebGL (three.js), orbit camera, shadows</td>
+            </tr>
+            <tr>
+              <th scope="row">Tooth shape</th>
+              <td><span class="bad">Triangles</span></td><td>–</td><td><span class="meh">Trapezoids</span> on a shared module</td><td class="v4"><span class="good">Involute, 20° pressure angle</span>, shared module</td>
+            </tr>
+            <tr>
+              <th scope="row">Do the gears mesh?</th>
+              <td><span class="bad">No</span>: each gear snaps to its digit</td><td>–</td><td><span class="good">Yes</span>, as a continuous gear train</td><td class="v4"><span class="good">Yes</span>, checked by a test that looks for overlapping teeth</td>
+            </tr>
+            <tr>
+              <th scope="row">Rotation vs. counter</th>
+              <td>Angle = digit</td><td>–</td><td><span class="meh">Decoupled</span>: the speed ratio is 1/(i+1), not 1/base</td><td class="v4"><span class="good">Identical</span>: carry pinions advance the next drum once per turn</td>
+            </tr>
+            <tr>
+              <th scope="row">High speeds</th>
+              <td>–</td><td>–</td><td>Visual speed capped to avoid strobing</td><td class="v4">Up to 10⁹ guesses/s, with motion blur instead of strobing</td>
+            </tr>
+            <tr>
+              <th scope="row">Teaching extras</th>
+              <td>ETA</td><td>–</td><td>Average-case ETA</td><td class="v4">Real-world attacker speeds, step-by-step crank, X-ray and exploded views</td>
+            </tr>
+            <tr>
+              <th scope="row">Tests</th>
+              <td>None</td><td>–</td><td>24 assertions on the ratio formulas</td><td class="v4">10 test cases: enumeration, carry continuity, involute geometry, tooth interference</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="prose">
+        <h2>What changed</h2>
+        <p>
+          <strong>v1 → v3</strong> was the jump from drawings to mechanics. The March 2026 models could look at
+          screenshots and keep geometry consistent across several functions. They produced gears that really interlock,
+          with speeds that follow from the tooth counts.
+        </p>
+        <p>
+          <strong>v3 → v4</strong> fixes the part v3 still faked. In v3 the gears spin at a speed chosen to look good, and the
+          characters on the hubs come from a separate counter. A brute-force counter can't be a continuous gear train,
+          because each position has to wait for the previous one to finish a full revolution. That calls for an
+          intermittent carry, the mechanism that odometers and Veeder-Root counters use. v4 builds that mechanism. Drum
+          <em>i</em> moves exactly when drums 0…<em>i−1</em> all roll over, so every angle on screen comes from the attempt
+          counter itself. A geometric test sweeps the crank through each roll-over to check that no tooth ever passes
+          through another.
+        </p>
       </section>
-    </main>
-    <footer class="footer">
-      <p>
-        This tool is for educational purposes only. It demonstrates how brute force
-        attacks grow exponentially with password length and character set size.
-      </p>
-    </footer>
-    <script src="script.js"></script>
+
+      <footer>
+        Source: <a href="https://github.com/TALLEC-Scott/brute_force_gears">TALLEC-Scott/brute_force_gears</a>.
+        Each version lives in its own folder and runs as a static page.
+      </footer>
+    </div>
   </body>
 </html>

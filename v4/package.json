@@ -1,0 +1,8 @@
+{
+  "name": "brute-force-gears-v4",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
