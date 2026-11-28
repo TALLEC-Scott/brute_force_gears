@@ -32,3 +32,5 @@ This project tracks how AI coding agents have evolved over time at the same task
 **v3** was built in March 2026 with Claude Code running Claude Sonnet/Opus 4.6 — 8 months later. The model now generates a physically correct SVG gear train: proper tooth geometry, correct meshing, gear sizes derived from mechanical coupling (`N_i = N_0 × (i+1)`), speed ratios that follow from tooth counts (`ω_i = ω_0 × N_0/N_i`), and unit tests. It requires considerably more back-and-forth than a 0-shot GUI agent and I ran out of credits before the session ended, but the mechanical correctness is a clear step change.
 
 **v4** was built in November 2026 with a 0-shot Claude Code running Claude Opus 5.5 . It fixes the part v3 still faked. v3's gear train spins at a ratio of `1/(i+1)`, chosen to look good, while the characters come from a separate counter. A brute-force counter needs each position to advance once per *full revolution* of the previous one, which is an intermittent carry, not a continuous gear train. v4 models the real mechanism used in odometers and Veeder-Root counters, in 3D (three.js):
+
+Yeah ... coding is dead
